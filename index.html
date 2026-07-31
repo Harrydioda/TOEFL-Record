@@ -56,6 +56,10 @@
 
       <section id="analysis" class="page">
         <header class="top"><div><p class="eyebrow">PERFORMANCE TRACKER</p><h1>TOEFL Progress</h1><p>Record practice results and monitor accuracy, error rates, and AI score averages.</p></div></header>
+        <article class="card privacy-card">
+          <div><p class="eyebrow">PRIVACY CONTROL</p><h2>Share My Learning Progress</h2><p id="progress-sharing-note">Sign in to choose whether other learners can view your progress summary.</p></div>
+          <label class="privacy-toggle"><input type="checkbox" id="progress-public-toggle"><span aria-hidden="true"></span><strong>Visible to others</strong></label>
+        </article>
         <div class="performance-summary">
           <article class="performance-stat"><span>Reading Accuracy</span><strong id="performance-reading-stat">—</strong><small id="performance-reading-note">No question data yet</small></article>
           <article class="performance-stat"><span>Listening Accuracy</span><strong id="performance-listening-stat">—</strong><small id="performance-listening-note">No question data yet</small></article>
@@ -107,11 +111,19 @@
           <article class="card performance-breakdown"><h2>Task Performance</h2><p>Combined results from every saved practice session.</p><div class="breakdown-sections" id="performance-breakdown"></div></article>
           <article class="card performance-history"><h2>Practice History</h2><p>Your most recent saved sessions.</p><div class="performance-log" id="performance-log"></div></article>
         </div>
+        <article class="card community-progress">
+          <div class="community-head"><div><p class="eyebrow">READ-ONLY COMMUNITY</p><h2>Shared Learning Progress</h2><p>Only learners who choose to share appear here. Their results cannot be edited by anyone else.</p></div><span id="public-profile-status">Loading shared profiles...</span></div>
+          <div class="community-grid" id="public-profile-list"></div>
+        </article>
       </section>
 
       <section id="vocabulary" class="page">
-        <header class="top"><div><p class="eyebrow">PERSONAL WORD BANK</p><h1>Vocabulary Database</h1><p>Save unfamiliar words and reveal their Chinese meanings when you are ready.</p></div><button class="primary" id="add-word-button">+ Add Word</button></header>
-        <div class="vocab-toolbar"><div><strong>Your Flashcards</strong><span>Click any card to reveal or hide its Chinese meaning.</span></div><strong id="word-count">0 words</strong></div>
+        <header class="top"><div><p class="eyebrow">PRIVATE + COMMUNITY WORD BANKS</p><h1>Vocabulary Database</h1><p>Keep words private, publish selected cards, or learn from the shared library.</p></div><button class="primary" id="add-word-button">+ Add Word</button></header>
+        <div class="library-tabs" role="group" aria-label="Vocabulary library">
+          <button class="active" type="button" data-library-scope="private">My Private Words</button>
+          <button type="button" data-library-scope="public">Public Library</button>
+        </div>
+        <div class="vocab-toolbar"><div><strong id="library-title">Your Private Flashcards</strong><span id="library-note">Only you can access these cards. Click a card to reveal its details.</span></div><strong id="word-count">0 words</strong></div>
         <div class="vocab-controls">
           <label>Search<input id="word-search" type="search" autocomplete="off" placeholder="Search words or meanings"></label>
           <label>Sort<select id="word-sort"><option value="newest">Newest first</option><option value="az">A-Z</option><option value="za">Z-A</option></select></label>
@@ -122,6 +134,16 @@
 
       <section id="review" class="page">
         <header class="top"><div><p class="eyebrow">SPACED REPETITION</p><h1>Memory Quiz</h1><p>Review each word at increasing intervals based on the Ebbinghaus forgetting curve.</p></div></header>
+        <div class="quiz-source-bar">
+          <label>Quiz word source
+            <select id="quiz-source">
+              <option value="private">My Private Words</option>
+              <option value="public">Public Library</option>
+              <option value="both">Private + Public</option>
+            </select>
+          </label>
+          <p>Your answers and review schedule always remain private, even when the word comes from the public library.</p>
+        </div>
         <div class="review-summary">
           <div class="review-stat"><span>Due Now</span><strong id="review-due-count">0</strong></div>
           <div class="review-stat"><span>Mastered Words</span><strong id="review-mastered-count">0</strong></div>
@@ -196,6 +218,7 @@
         </div>
         <label>Chinese Meaning<input id="meaning-input" required autocomplete="off" placeholder="Enter the Chinese meaning"></label>
         <label>Example Sentence<input id="example-input" autocomplete="off" placeholder="Enter or generate an English example sentence"></label>
+        <label class="publish-choice"><input type="checkbox" id="publish-word"><span><strong>Also add this card to the Public Library</strong><small id="publish-word-note">Sign in with Google to publish a shared card.</small></span></label>
         <div class="modal-actions"><button type="button" class="ghost" id="cancel-word-dialog">Cancel</button><button class="primary" value="save">Save Card</button></div>
       </div>
     </form>
